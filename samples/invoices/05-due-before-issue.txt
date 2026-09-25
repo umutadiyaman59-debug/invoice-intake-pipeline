@@ -1,0 +1,9 @@
+Invoice #FAB-7781
+From: Fabrikam Office Supply Inc.
+Date: 2026-09-15
+Due: 2026-08-15
+Currency: USD
+12 x Toner cartridge @ 64.00 = 768.00
+Subtotal: 768.00
+Tax: 61.44
+Total: 829.44

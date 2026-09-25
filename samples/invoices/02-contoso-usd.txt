@@ -1,0 +1,10 @@
+Invoice #CT-88121
+From: Contoso Cloud Services LLC
+Date: 2026-09-01
+Due: 2026-10-01
+Currency: USD
+1 x Managed Kubernetes cluster (September) @ 1240.00 = 1240.00
+3 x Premium support seat @ 90.00 = 270.00
+Subtotal: 1510.00
+Tax: 0.00
+Total: 1510.00

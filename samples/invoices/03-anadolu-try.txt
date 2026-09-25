@@ -1,0 +1,11 @@
+Invoice #ANL-2026-00317
+From: Anadolu Ambalaj San. ve Tic. Ltd. Sti.
+VAT ID: 0680123456
+Date: 2026-09-10
+Due: 2026-10-10
+Currency: TRY
+500 x Corrugated box 40x30x30 @ 18.40 = 9200.00
+20 x Stretch film roll @ 145.00 = 2900.00
+Subtotal: 12100.00
+Tax: 2420.00
+Total: 14520.00

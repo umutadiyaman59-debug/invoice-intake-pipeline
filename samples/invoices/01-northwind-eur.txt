@@ -1,0 +1,11 @@
+Invoice #INV-2024-0042
+From: Northwind Components GmbH
+VAT ID: DE811569869
+Date: 2026-08-14
+Due: 2026-09-13
+Currency: EUR
+2 x Industrial sensor @ 149.50 = 299.00
+10 x Mounting bracket @ 4.20 = 42.00
+Subtotal: 341.00
+Tax: 64.79
+Total: 405.79

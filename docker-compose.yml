@@ -1,0 +1,81 @@
+# Local / staging stack:  cp .env.example .env && docker compose up --build
+#   API          http://localhost:8000/docs
+#   Flower       http://localhost:5555
+#   Worker stats http://localhost:9100/metrics
+
+x-app: &app
+  build: .
+  image: invoice-intake-pipeline:local
+  env_file:
+    - path: .env
+      required: false
+  environment:
+    APP_ENV: production
+    DATABASE_URL: postgresql+psycopg://intake:intake@postgres:5432/intake
+    BROKER_URL: redis://redis:6379/0
+    REDIS_URL: redis://redis:6379/1
+  restart: unless-stopped
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: intake
+      POSTGRES_PASSWORD: intake
+      POSTGRES_DB: intake
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U intake -d intake"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes: [redisdata:/data]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  migrate:
+    <<: *app
+    command: ["alembic", "upgrade", "head"]
+    restart: "no"
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  api:
+    <<: *app
+    ports: ["8000:8000"]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+
+  worker:
+    <<: *app
+    command: ["celery", "-A", "app.worker.celery_app:celery", "worker", "-Q", "intake", "--pool", "threads",
+              "--concurrency", "${WORKER_CONCURRENCY:-8}", "--loglevel", "INFO"]
+    ports: ["9100:9100"]
+    healthcheck:
+      test: ["CMD-SHELL", "celery -A app.worker.celery_app:celery inspect ping -d celery@$$HOSTNAME -t 5"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+
+  flower:
+    image: mher/flower:2.0
+    environment:
+      CELERY_BROKER_URL: redis://redis:6379/0
+    ports: ["5555:5555"]
+    depends_on:
+      redis: { condition: service_healthy }
+
+volumes:
+  pgdata:
+  redisdata:
