@@ -1,4 +1,16 @@
-# invoice-intake-pipeline
+# Invoice intake pipeline
+
+[![CI](https://github.com/umutadiyaman59-debug/invoice-intake-pipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/umutadiyaman59-debug/invoice-intake-pipeline/actions/workflows/ci.yml)
+
+![Invoice discrepancy](docs/review.webp)
+
+## A €38.38 discrepancy
+
+The [synthetic invoice](samples/invoices/04-inconsistent-total.txt) lists four €149.50 sensors, €113.62 tax and a €750.00 total. The expected total is €711.62. Run `python -m scripts.replay` from the repository root after installing the project to compare the extracted record with a corrected copy.
+
+The script reports the median time per validation over seven batches of 10,000 calls. It measures a single rule set on a previously parsed invoice, excluding the model, database, queue and network.
+
+## Design
 
 Asynchronous intake service that turns unstructured supplier invoices and customer-support messages
 into validated, typed records using Claude - built the way it would run in production: queued,
